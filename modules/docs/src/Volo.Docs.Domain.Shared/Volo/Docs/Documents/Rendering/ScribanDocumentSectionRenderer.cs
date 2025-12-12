@@ -23,6 +23,7 @@ public class ScribanDocumentSectionRenderer : IDocumentSectionRenderer
     protected const string DocsTemplates = "//[doc-template]";
     protected const string DocsNav = "//[doc-nav]";
     protected const string DocsSeo = "//[doc-seo]";
+    protected const string DocsRelatedArticles = "//[doc-related-articles]";
 
     public ILogger<ScribanDocumentSectionRenderer> Logger { get; set; }
 
@@ -50,12 +51,17 @@ public class ScribanDocumentSectionRenderer : IDocumentSectionRenderer
 
         var result = await scribanTemplate.RenderAsync(parameters);
 
-        return RemoveOptionsJson(result, DocsParam, DocsNav, DocsSeo);
+        return RemoveOptionsJson(result, DocsParam, DocsNav, DocsSeo, DocsRelatedArticles);
     }
 
     public Task<Dictionary<string, List<string>>> GetAvailableParametersAsync(string document)
     {
         return GetSectionAsync<Dictionary<string, List<string>>>(document, DocsParam);
+    }
+
+    public async Task<List<Dictionary<string, string>>> GetRelatedArticlesAsync(string document)
+    {
+        return await GetSectionAsync<List<Dictionary<string, string>>>(document, DocsRelatedArticles);
     }
 
     protected virtual async Task<T> GetSectionAsync<T>(string document, string sectionName) where T : new()

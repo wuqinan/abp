@@ -101,6 +101,7 @@ namespace Volo.Docs.Pages.Documents.Project
         public DocumentNavigationsDto DocumentNavigationsDto { get; private set; }
         
         public DocumentSeoDto DocumentSeoDto { get; private set; }
+        public DocumentRelatedArticlesDto DocumentRelatedArticlesDto { get; private set; }
 
         private const int MaxDescriptionMetaTagLength = 200;
         private const int TocLevelCount = 2;
@@ -585,6 +586,7 @@ namespace Volo.Docs.Pages.Documents.Project
                 await SetDocumentPreferencesAsync();
                 SetAlternativeOptionLinksAsync();
                 SetUserPreferences();
+                await SetDocumentRelatedArticlesAsync();
 
                 var partialTemplates = await GetDocumentPartialTemplatesAsync();
 
@@ -910,6 +912,27 @@ namespace Volo.Docs.Pages.Documents.Project
             description = htmlTagReplacer.Replace(description, m => string.Empty);
 
             return description.Truncate(MaxDescriptionMetaTagLength);
+        }
+
+        private async Task SetDocumentRelatedArticlesAsync()
+        {
+            var relatedArticlesRaw = await _webDocumentSectionRenderer.GetRelatedArticlesAsync(Document.Content);
+
+            if(relatedArticlesRaw.Count == 0)
+            {
+                return;
+            }
+
+            DocumentRelatedArticlesDto = new DocumentRelatedArticlesDto
+            {
+                RelatedArticles = relatedArticlesRaw?
+                    .Select(x => new DocumentRelatedArticleDto
+                    {
+                        Title = x.TryGetValue(nameof(DocumentRelatedArticleDto.Title), out var titleValue) ? titleValue : string.Empty,
+                        Url = x.TryGetValue(nameof(DocumentRelatedArticleDto.Url), out var urlValue) ? urlValue : string.Empty
+                    })
+                    .ToList() ?? []
+            };
         }
     }
 }

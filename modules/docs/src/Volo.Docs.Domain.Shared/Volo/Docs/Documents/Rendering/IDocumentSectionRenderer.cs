@@ -9,4 +9,6 @@ public interface IDocumentSectionRenderer : ITransientDependency
     Task<string> RenderAsync(string document, DocumentRenderParameters parameters = null, List<DocumentPartialTemplateContent> partialTemplates = null);
 
     Task<Dictionary<string, List<string>>> GetAvailableParametersAsync(string document);
+
+    Task<List<Dictionary<string, string>>> GetRelatedArticlesAsync(string document);
 }
