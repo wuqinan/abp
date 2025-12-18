@@ -166,4 +166,9 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
         bool includeDetails = false,
         CancellationToken cancellationToken = default
     );
+
+    Task<IdentityUser> FindByPasskeyIdAsync(
+        byte[] credentialId,
+        bool includeDetails = true,
+        CancellationToken cancellationToken = default);
 }
