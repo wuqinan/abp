@@ -443,6 +443,14 @@ public class MongoIdentityUserRepository : MongoDbRepository<IAbpIdentityMongoDb
         return result;
     }
 
+    public virtual async Task<List<IdentityUser>> GetSharingUsersAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
+    {
+        return await (await GetQueryableAsync(cancellationToken))
+            .Where(x => x.TenantId != null)
+            .Where(u => u.NormalizedEmail == normalizedEmail)
+            .ToListAsync(GetCancellationToken(cancellationToken));
+    }
+
     protected virtual async Task<IQueryable<IdentityUser>> GetFilteredQueryableAsync(
         string filter = null,
         Guid? roleId = null,

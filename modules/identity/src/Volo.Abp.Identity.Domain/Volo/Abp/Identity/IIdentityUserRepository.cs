@@ -160,4 +160,10 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
     Task<List<IdentityUserIdWithRoleNames>> GetRoleNamesAsync(
         IEnumerable<Guid> userIds,
         CancellationToken cancellationToken = default);
+
+    Task<List<IdentityUser>> GetSharingUsersAsync(
+        [NotNull] string normalizedEmail,
+        bool includeDetails = false,
+        CancellationToken cancellationToken = default
+    );
 }

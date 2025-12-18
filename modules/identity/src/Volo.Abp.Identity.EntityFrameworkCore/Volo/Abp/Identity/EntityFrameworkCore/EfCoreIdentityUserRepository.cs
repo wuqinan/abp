@@ -446,6 +446,15 @@ public class EfCoreIdentityUserRepository : EfCoreRepository<IIdentityDbContext,
         }
     }
 
+    public virtual async Task<List<IdentityUser>> GetSharingUsersAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
+    {
+        return await (await GetDbSetAsync())
+            .IncludeDetails(includeDetails)
+            .Where(x => x.TenantId != null)
+            .Where(x => x.NormalizedEmail == normalizedEmail)
+            .ToListAsync(GetCancellationToken(cancellationToken));
+    }
+
     protected virtual async Task<IQueryable<IdentityUser>> GetFilteredQueryableAsync(
         string filter = null,
         Guid? roleId = null,
@@ -468,11 +477,11 @@ public class EfCoreIdentityUserRepository : EfCoreRepository<IIdentityDbContext,
     {
         var upperFilter = filter?.ToUpperInvariant();
         var query = await GetQueryableAsync();
-        
+
         if (id.HasValue)
         {
             return query.Where(x => x.Id == id);
-        }        
+        }
 
         if (roleId.HasValue)
         {
