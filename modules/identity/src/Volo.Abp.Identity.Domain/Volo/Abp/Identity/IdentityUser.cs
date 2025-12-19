@@ -435,6 +435,11 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
         Passkeys.RemoveAll(x => x.CredentialId.SequenceEqual(credentialId));
     }
 
+    public virtual void SetPasswordHash(string passwordHash)
+    {
+        PasswordHash = passwordHash;
+    }
+
     public override string ToString()
     {
         return $"{base.ToString()}, UserName = {UserName}";

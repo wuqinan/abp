@@ -459,7 +459,6 @@ public class EfCoreIdentityUserRepository : EfCoreRepository<IIdentityDbContext,
     {
         return await (await GetDbSetAsync())
             .IncludeDetails(includeDetails)
-            .Where(x => x.TenantId != null)
             .Where(x => x.NormalizedEmail == normalizedEmail)
             .ToListAsync(GetCancellationToken(cancellationToken));
     }
