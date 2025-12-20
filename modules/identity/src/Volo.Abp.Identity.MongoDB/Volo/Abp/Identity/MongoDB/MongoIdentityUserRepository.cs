@@ -446,6 +446,7 @@ public class MongoIdentityUserRepository : MongoDbRepository<IAbpIdentityMongoDb
     public virtual async Task<List<IdentityUser>> GetSharingUsersAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
     {
         return await (await GetQueryableAsync(cancellationToken))
+            .Where(x => x.IsShared)
             .Where(u => u.NormalizedEmail == normalizedEmail)
             .ToListAsync(GetCancellationToken(cancellationToken));
     }

@@ -132,6 +132,11 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
     /// </summary>
     public virtual DateTimeOffset? LastSignInTime { get; protected set; }
 
+    /// <summary>
+    /// Gets or sets a flag indicating whether this user is shared between multiple tenants.
+    /// </summary>
+    public virtual bool IsShared { get; protected set; }
+
     //TODO: Can we make collections readonly collection, which will provide encapsulation. But... can work for all ORMs?
 
     /// <summary>
