@@ -161,14 +161,27 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
         IEnumerable<Guid> userIds,
         CancellationToken cancellationToken = default);
 
+    Task<IdentityUser> FindByPasskeyIdAsync(
+        byte[] credentialId,
+        bool includeDetails = true,
+        CancellationToken cancellationToken = default);
+
+
     Task<List<IdentityUser>> GetSharingUsersAsync(
         [NotNull] string normalizedEmail,
         bool includeDetails = false,
         CancellationToken cancellationToken = default
     );
 
-    Task<IdentityUser> FindByPasskeyIdAsync(
-        byte[] credentialId,
-        bool includeDetails = true,
-        CancellationToken cancellationToken = default);
+    Task<List<IdentityUser>> GetUsersByNormalizedUserNameAsync(
+        [NotNull] string normalizedUserName,
+        bool includeDetails = false,
+        CancellationToken cancellationToken = default
+    );
+
+    Task<List<IdentityUser>> GetUsersByNormalizedEmailAsync(
+        [NotNull] string normalizedEmail,
+        bool includeDetails = false,
+        CancellationToken cancellationToken = default
+    );
 }

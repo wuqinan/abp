@@ -443,6 +443,15 @@ public class MongoIdentityUserRepository : MongoDbRepository<IAbpIdentityMongoDb
         return result;
     }
 
+    public virtual async Task<IdentityUser> FindByPasskeyIdAsync(byte[] credentialId, bool includeDetails = true, CancellationToken cancellationToken = default)
+    {
+        return await (await GetQueryableAsync(cancellationToken))
+            .Where(u => u.Passkeys.Any(x => x.CredentialId == credentialId))
+            .OrderBy(x => x.Id)
+            .FirstOrDefaultAsync(GetCancellationToken(cancellationToken));
+    }
+
+
     public virtual async Task<List<IdentityUser>> GetSharingUsersAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
     {
         return await (await GetQueryableAsync(cancellationToken))
@@ -451,12 +460,20 @@ public class MongoIdentityUserRepository : MongoDbRepository<IAbpIdentityMongoDb
             .ToListAsync(GetCancellationToken(cancellationToken));
     }
 
-    public virtual async Task<IdentityUser> FindByPasskeyIdAsync(byte[] credentialId, bool includeDetails = true, CancellationToken cancellationToken = default)
+    public virtual async Task<List<IdentityUser>> GetUsersByNormalizedUserNameAsync(string normalizedUserName, bool includeDetails = false, CancellationToken cancellationToken = default)
     {
         return await (await GetQueryableAsync(cancellationToken))
-            .Where(u => u.Passkeys.Any(x => x.CredentialId == credentialId))
             .OrderBy(x => x.Id)
-            .FirstOrDefaultAsync(GetCancellationToken(cancellationToken));
+            .Where(u => u.NormalizedUserName == normalizedUserName)
+            .ToListAsync(cancellationToken: cancellationToken);
+    }
+
+    public virtual async Task<List<IdentityUser>> GetUsersByNormalizedEmailAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
+    {
+        return await (await GetQueryableAsync(cancellationToken))
+            .OrderBy(x => x.Id)
+            .Where(u => u.NormalizedEmail == normalizedEmail)
+            .ToListAsync(cancellationToken: cancellationToken);
     }
 
     protected virtual async Task<IQueryable<IdentityUser>> GetFilteredQueryableAsync(
