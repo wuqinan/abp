@@ -445,6 +445,11 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
         PasswordHash = passwordHash;
     }
 
+    public virtual void SethIsShared(bool isShared)
+    {
+        IsShared = isShared;
+    }
+
     public override string ToString()
     {
         return $"{base.ToString()}, UserName = {UserName}";
