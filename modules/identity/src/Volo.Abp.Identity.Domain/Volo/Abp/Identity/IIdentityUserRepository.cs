@@ -185,7 +185,7 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
     );
 
     Task<List<IdentityUser>> GetUsersByNormalizedEmailsAsync(
-        [NotNull] List<string> normalizedEmails,
+        [NotNull] string[] normalizedEmails,
         bool includeDetails = false,
         CancellationToken cancellationToken = default
     );
