@@ -37,4 +37,9 @@ public static class IdentityUserConsts
     /// Default value: 16
     /// </summary>
     public static int MaxLoginProviderLength { get; set; } = 16;
+
+    /// <summary>
+    /// Default value: 256
+    /// </summary>
+    public static int MaxSharedKeyLength { get; set; } = 256;
 }

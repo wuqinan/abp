@@ -451,12 +451,10 @@ public class MongoIdentityUserRepository : MongoDbRepository<IAbpIdentityMongoDb
             .FirstOrDefaultAsync(GetCancellationToken(cancellationToken));
     }
 
-
-    public virtual async Task<List<IdentityUser>> GetSharingUsersAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
+    public virtual async Task<List<IdentityUser>> GetSharingUsersAsync(string sharedKey, bool includeDetails = false, CancellationToken cancellationToken = default)
     {
         return await (await GetQueryableAsync(cancellationToken))
-            .Where(x => x.IsShared)
-            .Where(u => u.NormalizedEmail == normalizedEmail)
+            .Where(u => u.SharedKey == sharedKey)
             .ToListAsync(GetCancellationToken(cancellationToken));
     }
 

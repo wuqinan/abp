@@ -137,6 +137,11 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
     /// </summary>
     public virtual bool IsShared { get; protected set; }
 
+    /// <summary>
+    /// Gets or sets the shared key for this user.
+    /// </summary>
+    public virtual string SharedKey { get; protected set; }
+
     //TODO: Can we make collections readonly collection, which will provide encapsulation. But... can work for all ORMs?
 
     /// <summary>
@@ -448,6 +453,11 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
     public virtual void SethIsShared(bool isShared)
     {
         IsShared = isShared;
+    }
+
+    public virtual void SetSharedKey(string sharedKey)
+    {
+        SharedKey = sharedKey;
     }
 
     public override string ToString()

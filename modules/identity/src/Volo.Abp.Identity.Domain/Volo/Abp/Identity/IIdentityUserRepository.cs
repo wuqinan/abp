@@ -167,7 +167,7 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
         CancellationToken cancellationToken = default);
 
     Task<List<IdentityUser>> GetSharingUsersAsync(
-        [NotNull] string normalizedEmail,
+        [NotNull] string sharedKey,
         bool includeDetails = false,
         CancellationToken cancellationToken = default
     );

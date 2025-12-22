@@ -455,12 +455,11 @@ public class EfCoreIdentityUserRepository : EfCoreRepository<IIdentityDbContext,
         }
     }
 
-    public virtual async Task<List<IdentityUser>> GetSharingUsersAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
+    public virtual async Task<List<IdentityUser>> GetSharingUsersAsync(string sharedKey, bool includeDetails = false, CancellationToken cancellationToken = default)
     {
         return await (await GetDbSetAsync())
             .IncludeDetails(includeDetails)
-            .Where(x => x.IsShared)
-            .Where(x => x.NormalizedEmail == normalizedEmail)
+            .Where(x => x.SharedKey == sharedKey)
             .ToListAsync(GetCancellationToken(cancellationToken));
     }
 
