@@ -166,7 +166,7 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
         bool includeDetails = true,
         CancellationToken cancellationToken = default);
 
-    Task<List<IdentityUser>> GetSharingUsersAsync(
+    Task<List<IdentityUser>> GetUsersByShareKeyAsync(
         [NotNull] string sharedKey,
         bool includeDetails = false,
         CancellationToken cancellationToken = default

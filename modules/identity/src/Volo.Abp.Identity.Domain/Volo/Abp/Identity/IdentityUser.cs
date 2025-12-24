@@ -133,9 +133,9 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
     public virtual DateTimeOffset? LastSignInTime { get; protected set; }
 
     /// <summary>
-    /// Gets or sets a flag indicating whether this user is shared between multiple tenants.
+    /// Gets or sets a flag indicating whether this user is leaved from tenant.
     /// </summary>
-    public virtual bool IsShared { get; protected set; }
+    public virtual bool Leaved { get; protected set; }
 
     /// <summary>
     /// Gets or sets the shared key for this user.
@@ -450,9 +450,9 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
         PasswordHash = passwordHash;
     }
 
-    public virtual void SethIsShared(bool isShared)
+    public virtual void SetLeaved(bool leaved)
     {
-        IsShared = isShared;
+        Leaved = leaved;
     }
 
     public virtual void SetSharedKey(string sharedKey)
