@@ -178,6 +178,12 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
         CancellationToken cancellationToken = default
     );
 
+    Task<List<IdentityUser>> GetUsersByNormalizedUserNamesAsync(
+        [NotNull] string[] normalizedUserNames,
+        bool includeDetails = false,
+        CancellationToken cancellationToken = default
+    );
+
     Task<List<IdentityUser>> GetUsersByNormalizedEmailAsync(
         [NotNull] string normalizedEmail,
         bool includeDetails = false,
@@ -187,6 +193,12 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
     Task<List<IdentityUser>> GetUsersByNormalizedEmailsAsync(
         [NotNull] string[] normalizedEmails,
         bool includeDetails = false,
+        CancellationToken cancellationToken = default
+    );
+
+    Task<IdentityUser> FindByHostIdAsync(
+        Guid? hostId,
+        bool includeDetails = true,
         CancellationToken cancellationToken = default
     );
 }

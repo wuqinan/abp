@@ -472,6 +472,16 @@ public class EfCoreIdentityUserRepository : EfCoreRepository<IIdentityDbContext,
             .ToListAsync(GetCancellationToken(cancellationToken));
     }
 
+    public virtual async Task<List<IdentityUser>> GetUsersByNormalizedUserNamesAsync(string[] normalizedUserNames, bool includeDetails = false, CancellationToken cancellationToken = default)
+    {
+        return await (await GetDbSetAsync())
+            .IncludeDetails(includeDetails)
+            .OrderBy(x => x.Id)
+            .Where(u => normalizedUserNames.Contains(u.NormalizedUserName))
+            .Distinct()
+            .ToListAsync(GetCancellationToken(cancellationToken));
+    }
+
     public virtual async Task<List<IdentityUser>> GetUsersByNormalizedEmailAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
     {
         return await (await GetDbSetAsync())
@@ -489,6 +499,16 @@ public class EfCoreIdentityUserRepository : EfCoreRepository<IIdentityDbContext,
             .Where(u => normalizedEmails.Contains(u.NormalizedEmail))
             .Distinct()
             .ToListAsync(GetCancellationToken(cancellationToken));
+    }
+
+    public virtual async Task<IdentityUser> FindByHostIdAsync(Guid? hostId, bool includeDetails = true, CancellationToken cancellationToken = default)
+    {
+        return await (await GetDbSetAsync())
+            .IncludeDetails(includeDetails)
+            .FirstOrDefaultAsync(
+                u => u.HostId == hostId,
+                GetCancellationToken(cancellationToken)
+            );
     }
 
     protected virtual async Task<IQueryable<IdentityUser>> GetFilteredQueryableAsync(

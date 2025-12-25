@@ -466,6 +466,15 @@ public class MongoIdentityUserRepository : MongoDbRepository<IAbpIdentityMongoDb
             .ToListAsync(cancellationToken: cancellationToken);
     }
 
+    public virtual async Task<List<IdentityUser>> GetUsersByNormalizedUserNamesAsync(string[] normalizedUserNames, bool includeDetails = false, CancellationToken cancellationToken = default)
+    {
+        return await (await GetQueryableAsync(cancellationToken))
+            .OrderBy(x => x.Id)
+            .Where(u => normalizedUserNames.Contains(u.NormalizedUserName))
+            .Distinct()
+            .ToListAsync(cancellationToken: cancellationToken);
+    }
+
     public virtual async Task<List<IdentityUser>> GetUsersByNormalizedEmailAsync(string normalizedEmail, bool includeDetails = false, CancellationToken cancellationToken = default)
     {
         return await (await GetQueryableAsync(cancellationToken))
@@ -481,6 +490,16 @@ public class MongoIdentityUserRepository : MongoDbRepository<IAbpIdentityMongoDb
             .Where(u => normalizedEmails.Contains(u.NormalizedEmail))
             .Distinct()
             .ToListAsync(cancellationToken: cancellationToken);
+    }
+
+    public virtual async Task<IdentityUser> FindByHostIdAsync(Guid? hostId, bool includeDetails = true, CancellationToken cancellationToken = default)
+    {
+        return await (await GetQueryableAsync(cancellationToken))
+            .OrderBy(x => x.Id)
+            .FirstOrDefaultAsync(
+                u => u.HostId == hostId,
+                GetCancellationToken(cancellationToken)
+            );
     }
 
     protected virtual async Task<IQueryable<IdentityUser>> GetFilteredQueryableAsync(
