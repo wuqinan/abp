@@ -142,12 +142,6 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
     /// </summary>
     public virtual string SharedKey { get; protected set; }
 
-    /// <summary>
-    /// Get or set this user's Id in the Host side.
-    /// In a shared user scenario, user data from the tenant will also exist in the Host.
-    /// </summary>
-    public virtual Guid? HostId { get; protected set; }
-
     //TODO: Can we make collections readonly collection, which will provide encapsulation. But... can work for all ORMs?
 
     /// <summary>
@@ -464,11 +458,6 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
     public virtual void SetSharedKey(string sharedKey)
     {
         SharedKey = sharedKey;
-    }
-
-    public virtual void SetHostId(Guid? hostId)
-    {
-        HostId = hostId;
     }
 
     public override string ToString()

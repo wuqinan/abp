@@ -492,16 +492,6 @@ public class MongoIdentityUserRepository : MongoDbRepository<IAbpIdentityMongoDb
             .ToListAsync(cancellationToken: cancellationToken);
     }
 
-    public virtual async Task<IdentityUser> FindByHostIdAsync(Guid? hostId, bool includeDetails = true, CancellationToken cancellationToken = default)
-    {
-        return await (await GetQueryableAsync(cancellationToken))
-            .OrderBy(x => x.Id)
-            .FirstOrDefaultAsync(
-                u => u.HostId == hostId,
-                GetCancellationToken(cancellationToken)
-            );
-    }
-
     protected virtual async Task<IQueryable<IdentityUser>> GetFilteredQueryableAsync(
         string filter = null,
         Guid? roleId = null,

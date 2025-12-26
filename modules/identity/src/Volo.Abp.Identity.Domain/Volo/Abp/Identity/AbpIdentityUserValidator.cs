@@ -112,7 +112,7 @@ namespace Volo.Abp.Identity
                     var normalizedUserName = manager.NormalizeName(user.UserName);
                     var normalizedEmail = manager.NormalizeEmail(user.Email);
                     var users = await UserRepository.GetUsersByNormalizedUserNamesAsync([normalizedUserName!, normalizedEmail]);
-                    users.RemoveAll(x => x.Id == user.Id || x.HostId == user.Id || x.TenantId == user.TenantId || (!user.SharedKey.IsNullOrWhiteSpace() && x.SharedKey == user.SharedKey));
+                    users.RemoveAll(x => x.Id == user.Id || x.TenantId == user.TenantId || (!user.SharedKey.IsNullOrWhiteSpace() && x.SharedKey == user.SharedKey));
                     if (users.Any())
                     {
                         var userNames = users.Select(u => u.UserName).ToList();
@@ -120,7 +120,7 @@ namespace Volo.Abp.Identity
                     }
 
                     users = await UserRepository.GetUsersByNormalizedEmailsAsync([normalizedUserName!, normalizedEmail]);
-                    users.RemoveAll(x => x.Id == user.Id || x.HostId == user.Id || x.TenantId == user.TenantId || (!user.SharedKey.IsNullOrWhiteSpace() && x.SharedKey == user.SharedKey));
+                    users.RemoveAll(x => x.Id == user.Id || x.TenantId == user.TenantId || (!user.SharedKey.IsNullOrWhiteSpace() && x.SharedKey == user.SharedKey));
                     if (users.Any())
                     {
                         var emails = users.Select(u => u.Email).ToList();
