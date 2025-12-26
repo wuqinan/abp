@@ -409,6 +409,22 @@ public class IdentityUserManager : UserManager<IdentityUser>, IDomainService
         return result;
     }
 
+    public override async Task<IdentityResult> ChangePasswordAsync(IdentityUser user, string currentPassword, string newPassword)
+    {
+        var result = await base.ChangePasswordAsync(user, currentPassword, newPassword);
+
+        result.CheckErrors();
+
+        await DistributedEventBus.PublishAsync(new IdentityUserPasswordChangedEto
+        {
+            Id = user.Id,
+            TenantId = user.TenantId,
+            Email =  user.Email,
+        });
+
+        return result;
+    }
+
     public virtual async Task UpdateRoleAsync(Guid sourceRoleId, Guid? targetRoleId)
     {
         var sourceRole = await RoleRepository.GetAsync(sourceRoleId, cancellationToken: CancellationToken);
