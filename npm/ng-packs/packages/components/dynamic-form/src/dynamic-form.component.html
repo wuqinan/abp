@@ -1,0 +1,46 @@
+<div class="form-wrapper">
+<form [formGroup]="dynamicForm" (ngSubmit)="submit()" class="dynamic-form">
+  <div class="row">
+    @for (field of sortedFields; track field.key) {
+        <div [ngClass]="'col-md-' + (field.gridSize || 12)">
+          @if (field.component) {
+            <abp-dynamic-form-field-host
+              [component]="field.component"
+              [inputs]="{ field: field, visible: isFieldVisible(field) }"
+              formControlName="{{ field.key }}">
+            </abp-dynamic-form-field-host>
+          } @else {
+          <abp-dynamic-form-field
+            [field]="field"
+            [formControlName]="field.key"
+            [visible]="isFieldVisible(field)">
+          </abp-dynamic-form-field>
+          }
+        </div>
+    }
+  </div>
+  <ng-content select="[actions]">
+    <ng-container [ngTemplateOutlet]="defaultActions"></ng-container>
+  </ng-content>
+
+</form>
+
+<ng-template #defaultActions>
+  <div class="form-actions">
+    @if (showCancelButton()) {
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onCancel()">
+        Cancel
+      </button>
+    }
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="!dynamicForm.valid || submitInProgress()">
+      {{ submitButtonText() }}
+    </button>
+  </div>
+</ng-template>
+</div>
