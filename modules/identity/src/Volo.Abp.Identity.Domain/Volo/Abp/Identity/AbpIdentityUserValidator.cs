@@ -111,7 +111,7 @@ namespace Volo.Abp.Identity
                 {
                     var normalizedUserName = manager.NormalizeName(user.UserName);
                     var normalizedEmail = manager.NormalizeEmail(user.Email);
-                    var users = await UserRepository.GetUsersByNormalizedUserNamesAsync([normalizedUserName!, normalizedEmail]);
+                    var users = await UserRepository.GetUsersByNormalizedUserNamesAsync([normalizedUserName!, normalizedEmail], true);
                     users.RemoveAll(x => x.Id == user.Id || x.TenantId == user.TenantId || (!user.SharedKey.IsNullOrWhiteSpace() && x.SharedKey == user.SharedKey));
                     if (users.Any())
                     {
@@ -119,7 +119,7 @@ namespace Volo.Abp.Identity
                         errors.Add(userNames.Contains(user.UserName) ? ErrorDescriber.DuplicateUserName(user.UserName!) : ErrorDescriber.DuplicateEmail(user.Email!));
                     }
 
-                    users = await UserRepository.GetUsersByNormalizedEmailsAsync([normalizedUserName!, normalizedEmail]);
+                    users = await UserRepository.GetUsersByNormalizedEmailsAsync([normalizedUserName!, normalizedEmail], true);
                     users.RemoveAll(x => x.Id == user.Id || x.TenantId == user.TenantId || (!user.SharedKey.IsNullOrWhiteSpace() && x.SharedKey == user.SharedKey));
                     if (users.Any())
                     {
