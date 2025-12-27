@@ -195,4 +195,18 @@ public interface IIdentityUserRepository : IBasicRepository<IdentityUser, Guid>
         bool includeDetails = false,
         CancellationToken cancellationToken = default
     );
+
+    Task<IdentityUser> FindByNormalizedUserNameAsync(
+        Guid? tenantId,
+        [NotNull] string normalizedUserName,
+        bool includeDetails = true,
+        CancellationToken cancellationToken = default
+    );
+
+    Task<IdentityUser> FindByNormalizedEmailAsync(
+        Guid? tenantId,
+        [NotNull] string normalizedEmail,
+        bool includeDetails = true,
+        CancellationToken cancellationToken = default
+    );
 }
