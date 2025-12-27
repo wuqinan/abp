@@ -132,6 +132,16 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
     /// </summary>
     public virtual DateTimeOffset? LastSignInTime { get; protected set; }
 
+    /// <summary>
+    /// Gets or sets a flag indicating whether this user is leaved from tenant.
+    /// </summary>
+    public virtual bool Leaved { get; protected set; }
+
+    /// <summary>
+    /// Gets or sets the shared key for this user.
+    /// </summary>
+    public virtual string SharedKey { get; protected set; }
+
     //TODO: Can we make collections readonly collection, which will provide encapsulation. But... can work for all ORMs?
 
     /// <summary>
@@ -433,6 +443,21 @@ public class IdentityUser : FullAuditedAggregateRoot<Guid>, IUser, IHasEntityVer
     public virtual void RemovePasskey(byte[] credentialId)
     {
         Passkeys.RemoveAll(x => x.CredentialId.SequenceEqual(credentialId));
+    }
+
+    public virtual void SetPasswordHash(string passwordHash)
+    {
+        PasswordHash = passwordHash;
+    }
+
+    public virtual void SetLeaved(bool leaved)
+    {
+        Leaved = leaved;
+    }
+
+    public virtual void SetSharedKey(string sharedKey)
+    {
+        SharedKey = sharedKey;
     }
 
     public override string ToString()
